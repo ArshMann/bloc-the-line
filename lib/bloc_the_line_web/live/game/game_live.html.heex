@@ -1,0 +1,54 @@
+<div class="h-screen p-8 text-center flex flex-col">
+  <.navbar page="Board" />
+  <div
+    id="timer-container"
+    phx-hook="Timer"
+    phx-update="ignore"
+    data-seconds="60"
+    aria-live="polite"
+    class="my-4"
+  >
+    <div class="timer-display"></div>
+  </div>
+
+  <div class="relative flex-1 flex justify-center items-center">
+    <.player_card
+      name="Blue Wizard"
+      class="absolute top-0 left-0 -translate-x-full -mt-4"
+    />
+
+    <.player_card
+      name="Red Wizard"
+      class="absolute top-0 right-0 translate-x-full -mt-4"
+    />
+
+    <.player_card
+      name="Green Wizard"
+      class="absolute bottom-0 left-0 -translate-x-full -mt-4"
+    />
+
+    <.player_card
+      name="Purple Wizard"
+      class="absolute bottom-0 right-0 translate-x-full -mt-4"
+    />
+
+    <div
+      id="moving-block-container"
+      phx-hook="MovingBlock"
+      data-player={@current_player}
+      data-pieces={Jason.encode!(@pieces)}
+      data-rows="20"
+      data-cols="20"
+      style="position: relative; display: inline-block;"
+    >
+      <.blokus_board board={@board} />
+      <div class="moving-block" data-row="0" data-col="0"></div>
+      <!-- leave in for use with JS measurements -->
+      <div
+        class="blokus-tile w-8 h-8"
+        style="position: absolute; opacity: 0; pointer-events: none;"
+      >
+      </div>
+    </div>
+  </div>
+</div>
